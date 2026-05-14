@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heamannth R — Data Analytics Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #040c18;
+  --surface: #081422;
+  --surface2: #0d1e35;
+  --teal: #00e5c8;
+  --teal-dim: rgba(0,229,200,0.08);
+  --teal-glow: rgba(0,229,200,0.25);
+  --white: #ddeaf8;
+  --muted: #5a728f;
+  --muted2: #8faabb;
+  --border: rgba(0,229,200,0.14);
+  --border2: rgba(0,229,200,0.06);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--white); font-family:'Syne',sans-serif; overflow-x:hidden; cursor:none; }
+
+#cur { position:fixed; width:8px; height:8px; background:var(--teal); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform 0.1s; }
+#cur-ring { position:fixed; width:30px; height:30px; border:1.5px solid var(--teal); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:0.4; transition:width 0.3s,height 0.3s; }
+
+body::before {
+  content:''; position:fixed; inset:0;
+  background-image: linear-gradient(rgba(0,229,200,0.025) 1px,transparent 1px), linear-gradient(90deg,rgba(0,229,200,0.025) 1px,transparent 1px);
+  background-size:52px 52px; pointer-events:none; z-index:0;
+}
+
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.2rem 4rem;
+  background:rgba(4,12,24,0.92); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo { font-family:'Space Mono',monospace; font-size:0.75rem; letter-spacing:0.25em; color:var(--teal); text-decoration:none; }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a { font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--muted); text-decoration:none; text-transform:uppercase; transition:color 0.3s; }
+.nav-links a:hover { color:var(--teal); }
+
+/* HERO */
+#hero {
+  min-height:100vh; display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; padding:7rem 4rem 4rem; position:relative; overflow:hidden;
+}
+.hero-glow { position:absolute; top:-10%; right:-5%; width:600px; height:600px; background:radial-gradient(circle,rgba(0,229,200,0.06) 0%,transparent 65%); pointer-events:none; }
+.hero-glow2 { position:absolute; bottom:-10%; left:10%; width:400px; height:400px; background:radial-gradient(circle,rgba(79,142,247,0.05) 0%,transparent 65%); pointer-events:none; }
+
+.hero-left { position:relative; z-index:1; }
+.hero-tag {
+  font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.35em;
+  color:var(--teal); text-transform:uppercase; margin-bottom:1.4rem;
+  opacity:0; animation:fadeUp 0.7s ease 0.2s forwards;
+  display:flex; align-items:center; gap:0.8rem;
+}
+.hero-tag::before { content:''; width:32px; height:1px; background:var(--teal); }
+h1.hero-name {
+  font-family:'Syne',sans-serif; font-size:clamp(3.2rem,6vw,6rem);
+  font-weight:800; line-height:1; letter-spacing:-0.03em; margin-bottom:0.15em;
+  opacity:0; animation:fadeUp 0.7s ease 0.35s forwards;
+}
+h1.hero-name .outline { -webkit-text-stroke:1.5px var(--teal); color:transparent; display:block; }
+.hero-role {
+  font-family:'Instrument Serif',serif; font-style:italic;
+  font-size:clamp(1.1rem,2.2vw,1.7rem); color:var(--muted2); margin-bottom:2rem;
+  opacity:0; animation:fadeUp 0.7s ease 0.5s forwards;
+}
+.hero-desc { font-size:0.95rem; color:var(--muted2); line-height:1.75; max-width:420px; margin-bottom:2.5rem; opacity:0; animation:fadeUp 0.7s ease 0.65s forwards; }
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; opacity:0; animation:fadeUp 0.7s ease 0.8s forwards; }
+
+.btn-primary {
+  padding:0.8rem 2rem; background:var(--teal); color:#040c18;
+  font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.12em;
+  text-transform:uppercase; text-decoration:none; font-weight:700; transition:all 0.25s;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+}
+.btn-primary:hover { background:#fff; transform:translateY(-2px); }
+.btn-outline {
+  padding:0.8rem 2rem; border:1px solid var(--border); color:var(--muted2);
+  font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.12em;
+  text-transform:uppercase; text-decoration:none; transition:all 0.25s;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+}
+.btn-outline:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-2px); }
+
+.hero-right {
+  position:relative; z-index:1;
+  display:flex; justify-content:center; align-items:center;
+  opacity:0; animation:fadeIn 1.2s ease 0.9s forwards;
+}
+.data-card {
+  background:var(--surface); border:1px solid var(--border); padding:2rem; width:340px; position:relative;
+}
+.data-card::before { content:''; position:absolute; top:-1px; left:24px; right:24px; height:2px; background:linear-gradient(90deg,transparent,var(--teal),transparent); }
+.data-card-label {
+  font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.25em;
+  color:var(--teal); text-transform:uppercase; margin-bottom:1.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.dot { width:6px; height:6px; background:var(--teal); border-radius:50%; animation:pulse 2s infinite; }
+
+.mini-chart { display:flex; align-items:flex-end; gap:8px; height:90px; margin-bottom:1.5rem; }
+.bar {
+  flex:1; background:var(--teal-dim); border:1px solid var(--border); position:relative;
+  animation:barGrow 0.8s ease forwards; transform-origin:bottom;
+}
+.bar::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--teal); }
+.bar:hover { background:rgba(0,229,200,0.18); }
+.bar:nth-child(1){height:55%;animation-delay:1s;}
+.bar:nth-child(2){height:80%;animation-delay:1.1s;}
+.bar:nth-child(3){height:65%;animation-delay:1.2s;}
+.bar:nth-child(4){height:90%;animation-delay:1.3s;}
+.bar:nth-child(5){height:70%;animation-delay:1.4s;}
+.bar:nth-child(6){height:85%;animation-delay:1.5s;}
+
+.stats-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.stat-box { background:var(--surface2); border:1px solid var(--border2); padding:0.85rem; text-align:center; }
+.stat-val { font-family:'Space Mono',monospace; font-size:1.4rem; font-weight:700; color:var(--teal); display:block; line-height:1; margin-bottom:0.3rem; }
+.stat-label { font-family:'Space Mono',monospace; font-size:0.55rem; letter-spacing:0.15em; color:var(--muted); text-transform:uppercase; }
+
+.float-tag {
+  position:absolute; font-family:'Space Mono',monospace; font-size:0.58rem; letter-spacing:0.15em;
+  color:var(--teal); background:var(--surface); border:1px solid var(--border);
+  padding:0.35rem 0.75rem; text-transform:uppercase; animation:float 4s ease-in-out infinite;
+}
+.float-tag:nth-child(1){top:-20px;right:30px;animation-delay:0s;}
+.float-tag:nth-child(2){bottom:20px;left:-50px;animation-delay:1.5s;}
+.float-tag:nth-child(3){top:45%;right:-55px;animation-delay:0.8s;}
+
+/* SECTIONS */
+section { padding:6rem 4rem; position:relative; }
+.section-label {
+  font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.3em;
+  color:var(--teal); text-transform:uppercase; display:flex; align-items:center; gap:1rem; margin-bottom:0.8rem;
+}
+.section-label::after { content:''; flex:1; max-width:60px; height:1px; background:var(--teal); }
+.section-title { font-size:clamp(2rem,4vw,3.2rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:3.5rem; line-height:1; }
+
+/* ABOUT */
+#about { background:var(--surface); border-top:1px solid var(--border2); border-bottom:1px solid var(--border2); }
+.about-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:5rem; align-items:start; }
+.about-text { font-size:1rem; line-height:1.85; color:var(--muted2); }
+.about-text p+p { margin-top:1.2rem; }
+.about-text strong { color:var(--white); font-weight:600; }
+
+.cgpa-block { background:var(--surface2); border:1px solid var(--border); padding:1.5rem; margin-bottom:1.5rem; position:relative; }
+.cgpa-block::before { content:''; position:absolute; top:0; left:0; bottom:0; width:3px; background:var(--teal); }
+.cgpa-num { font-family:'Space Mono',monospace; font-size:2.5rem; font-weight:700; color:var(--teal); line-height:1; }
+.cgpa-sub { font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.2em; color:var(--muted); text-transform:uppercase; margin-top:0.4rem; }
+
+.contact-list { list-style:none; }
+.contact-list li { display:flex; align-items:center; gap:1rem; font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--muted2); padding:0.65rem 0; border-bottom:1px solid var(--border2); }
+.contact-list li:last-child { border-bottom:none; }
+.contact-list a { color:var(--muted2); text-decoration:none; transition:color 0.2s; }
+.contact-list a:hover { color:var(--teal); }
+
+/* SKILLS */
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.skill-cat { background:var(--surface); border:1px solid var(--border2); padding:1.8rem; position:relative; overflow:hidden; transition:border-color 0.3s,transform 0.3s; }
+.skill-cat:hover { border-color:var(--border); transform:translateY(-4px); }
+.skill-cat::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--teal),transparent); }
+.skill-cat-icon { font-size:1.5rem; margin-bottom:1rem; }
+.skill-cat-title { font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--white); margin-bottom:1.2rem; }
+.skill-list { list-style:none; }
+.skill-list li { font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--muted2); padding:0.4rem 0; border-bottom:1px solid var(--border2); display:flex; align-items:center; gap:0.6rem; transition:color 0.2s; }
+.skill-list li:last-child { border-bottom:none; }
+.skill-list li::before { content:'▸'; color:var(--teal); font-size:0.6rem; }
+.skill-list li:hover { color:var(--white); }
+
+/* PROJECTS */
+#projects { background:var(--surface); border-top:1px solid var(--border2); border-bottom:1px solid var(--border2); }
+.projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.project-card {
+  background:var(--bg); border:1px solid var(--border2); padding:2rem; position:relative; overflow:hidden;
+  transition:border-color 0.3s,transform 0.3s; display:flex; flex-direction:column;
+}
+.project-card:hover { border-color:var(--teal-glow); transform:translateY(-6px); }
+.project-card::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,229,200,0.03) 0%,transparent 60%); pointer-events:none; }
+.proj-num { font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.2em; color:var(--teal); margin-bottom:1rem; }
+.proj-type { font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; color:var(--muted); text-transform:uppercase; margin-bottom:0.6rem; }
+.proj-title { font-size:1.05rem; font-weight:700; margin-bottom:1rem; line-height:1.3; color:var(--white); }
+.proj-desc { font-size:0.82rem; color:var(--muted2); line-height:1.7; flex:1; margin-bottom:1.5rem; }
+.proj-tools { display:flex; flex-wrap:wrap; gap:0.5rem; }
+.tool-tag { font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; color:var(--teal); background:var(--teal-dim); border:1px solid var(--border); padding:0.25rem 0.6rem; text-transform:uppercase; }
+
+/* EXPERIENCE */
+.intern-list { display:flex; flex-direction:column; gap:1.5rem; }
+.intern-item {
+  background:var(--surface); border:1px solid var(--border2); padding:2rem;
+  display:grid; grid-template-columns:auto 1fr; gap:2.5rem; align-items:start;
+  position:relative; overflow:hidden; transition:border-color 0.3s;
+}
+.intern-item:hover { border-color:var(--border); }
+.intern-item::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(to bottom,var(--teal),transparent); }
+.intern-year { font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--teal); writing-mode:vertical-rl; text-transform:uppercase; letter-spacing:0.2em; opacity:0.7; }
+.intern-company { font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--teal); margin-bottom:0.3rem; }
+.intern-role { font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:1rem; }
+.intern-points { list-style:none; }
+.intern-points li { font-size:0.82rem; color:var(--muted2); line-height:1.6; padding:0.3rem 0 0.3rem 1.2rem; border-bottom:1px solid var(--border2); position:relative; }
+.intern-points li:last-child { border-bottom:none; }
+.intern-points li::before { content:'→'; position:absolute; left:0; color:var(--teal); font-size:0.7rem; }
+
+/* EDUCATION */
+#education { background:var(--surface); border-top:1px solid var(--border2); border-bottom:1px solid var(--border2); }
+.edu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.edu-card { background:var(--bg); border:1px solid var(--border2); padding:1.8rem; position:relative; transition:border-color 0.3s,transform 0.3s; }
+.edu-card:hover { border-color:var(--border); transform:translateY(-4px); }
+.edu-year { font-family:'Space Mono',monospace; font-size:2rem; font-weight:700; color:var(--teal-glow); line-height:1; margin-bottom:1rem; }
+.edu-level { font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.2em; color:var(--teal); text-transform:uppercase; margin-bottom:0.4rem; }
+.edu-degree { font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.4rem; }
+.edu-school { font-size:0.78rem; color:var(--muted2); line-height:1.5; margin-bottom:1rem; }
+.edu-grade { font-family:'Space Mono',monospace; font-size:0.78rem; color:var(--teal); font-weight:700; }
+
+/* CONTACT */
+.contact-inner { max-width:700px; }
+.contact-email { display:block; font-family:'Instrument Serif',serif; font-style:italic; font-size:clamp(1.5rem,3.5vw,3rem); color:var(--white); text-decoration:none; margin-bottom:3rem; line-height:1.2; border-bottom:1px solid var(--border2); padding-bottom:2rem; transition:color 0.3s; }
+.contact-email:hover { color:var(--teal); }
+.contact-row { display:flex; gap:3rem; flex-wrap:wrap; }
+.contact-item-label { font-family:'Space Mono',monospace; font-size:0.58rem; letter-spacing:0.25em; color:var(--teal); text-transform:uppercase; margin-bottom:0.4rem; }
+.contact-item-val { font-family:'Space Mono',monospace; font-size:0.82rem; color:var(--white); text-decoration:none; transition:color 0.3s; display:block; }
+.contact-item-val:hover { color:var(--teal); }
+
+footer { background:var(--bg); border-top:1px solid var(--border2); padding:2rem 4rem; display:flex; justify-content:space-between; align-items:center; font-family:'Space Mono',monospace; font-size:0.62rem; color:var(--muted); letter-spacing:0.1em; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes barGrow { from{transform:scaleY(0)} to{transform:scaleY(1)} }
+
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--teal); border-radius:2px; }
+
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links{display:none;}
+  #hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;}
+  .hero-right{display:none;}
+  section{padding:4rem 1.5rem;}
+  .about-grid,.skills-grid,.projects-grid,.edu-grid{grid-template-columns:1fr;}
+  .intern-item{grid-template-columns:1fr;gap:1rem;}
+  .intern-year{writing-mode:horizontal-tb;}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">HR_analytics</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Data Analytics · AI & Data Science</div>
+    <h1 class="hero-name">
+      Heamannth
+      <span class="outline">R</span>
+    </h1>
+    <div class="hero-role">Turning raw data into real decisions</div>
+    <p class="hero-desc">Final-year B.Tech student in AI & Data Science, passionate about data-driven thinking, building insightful dashboards, and extracting patterns that drive smarter outcomes.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div style="position:relative;">
+      <span class="float-tag">Excel ✦</span>
+      <span class="float-tag">Python ✦</span>
+      <span class="float-tag">ML ✦</span>
+      <div class="data-card">
+        <div class="data-card-label">Monthly Sales Overview <div class="dot"></div></div>
+        <div class="mini-chart">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><span class="stat-val">7.89</span><span class="stat-label">CGPA</span></div>
+          <div class="stat-box"><span class="stat-val">3+</span><span class="stat-label">Projects</span></div>
+          <div class="stat-box"><span class="stat-val">3</span><span class="stat-label">Internships</span></div>
+          <div class="stat-box"><span class="stat-val">2026</span><span class="stat-label">Graduating</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title reveal">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Heamannth R</strong>, a final-year B.Tech student specialising in <strong>Artificial Intelligence and Data Science</strong> at GRT Institute of Engineering and Technology, graduating in 2026 with a CGPA of 7.89.</p>
+      <p>I'm motivated by the challenge of making data meaningful — whether that means building Excel dashboards to track student performance, designing machine learning models to predict prices, or analysing customer feedback to uncover satisfaction trends.</p>
+      <p>Through internships at <strong>NASSCOM</strong> and <strong>PRAG Robotics</strong>, I've had hands-on exposure to Generative AI tools, cloud platforms, and real-world data science workflows. I believe clean, well-structured data is the foundation of every great business decision.</p>
+      <p>My objective is to join a <strong>Data Analytics &amp; Operations</strong> role where I can apply analytical thinking, attention to detail, and technical skills to improve efficiency and support data-driven decision-making.</p>
+    </div>
+    <div class="reveal">
+      <div class="cgpa-block">
+        <div class="cgpa-num">7.89</div>
+        <div class="cgpa-sub">Current CGPA · B.Tech AI &amp; DS</div>
+      </div>
+      <ul class="contact-list">
+        <li>📞 +91 7010354221</li>
+        <li>✉️ <a href="mailto:heamannthr112@gmail.com">heamannthr112@gmail.com</a></li>
+        <li>📍 Tiruttani, Tamil Nadu</li>
+        <li>🔗 <a href="https://heamannth112.github.io/heamannthr112_portfolio/" target="_blank">Portfolio →</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Use</div>
+  <h2 class="section-title reveal">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-cat reveal">
+      <div class="skill-cat-icon">📊</div>
+      <div class="skill-cat-title">Data &amp; Analytics</div>
+      <ul class="skill-list">
+        <li>Microsoft Excel (Pivot Tables, Charts)</li>
+        <li>Basic Data Analysis</li>
+        <li>Data Entry &amp; Accuracy</li>
+        <li>Database Management</li>
+        <li>Visual Reporting</li>
+      </ul>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-icon">🤖</div>
+      <div class="skill-cat-title">AI &amp; Machine Learning</div>
+      <ul class="skill-list">
+        <li>Python</li>
+        <li>R Language (Random Forest, Regression)</li>
+        <li>Vertex AI &amp; Gemini Models</li>
+        <li>Google Cloud Generative AI</li>
+        <li>Model Evaluation &amp; Preprocessing</li>
+      </ul>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-icon">💡</div>
+      <div class="skill-cat-title">Soft Skills</div>
+      <ul class="skill-list">
+        <li>Analytical Thinking</li>
+        <li>Attention to Detail</li>
+        <li>Time Management</li>
+        <li>Communication Skills</li>
+        <li>Problem Solving</li>
+      </ul>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-icon">🌐</div>
+      <div class="skill-cat-title">Web Development</div>
+      <ul class="skill-list">
+        <li>HTML &amp; CSS</li>
+        <li>JavaScript</li>
+        <li>Bootstrap</li>
+        <li>GitHub Pages</li>
+      </ul>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-icon">☁️</div>
+      <div class="skill-cat-title">Cloud &amp; AI Tools</div>
+      <ul class="skill-list">
+        <li>Google Cloud Platform</li>
+        <li>Vertex AI</li>
+        <li>Gemini</li>
+        <li>Grok</li>
+        <li>Adobe Firefly</li>
+      </ul>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-icon">🗂️</div>
+      <div class="skill-cat-title">Productivity Tools</div>
+      <ul class="skill-list">
+        <li>MS Word &amp; PowerPoint</li>
+        <li>Figma</li>
+        <li>Canva</li>
+        <li>Adobe Express</li>
+        <li>Photoshop</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected Work</div>
+  <h2 class="section-title reveal">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="proj-num">01 ——</div>
+      <div class="proj-type">Data Analysis</div>
+      <div class="proj-title">Student Performance Data Analysis</div>
+      <div class="proj-desc">Collected and organised student marks data in Excel, performed subject-wise performance analysis, and created dynamic charts to visualise overall student progress across departments.</div>
+      <div class="proj-tools">
+        <span class="tool-tag">Excel</span><span class="tool-tag">Data Analysis</span><span class="tool-tag">Charts</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-num">02 ——</div>
+      <div class="proj-type">Business Intelligence</div>
+      <div class="proj-title">Sales Data Analysis Dashboard</div>
+      <div class="proj-desc">Analysed monthly sales data to identify product performance and revenue trends. Created visual reports using Excel charts and pivot tables to highlight key business insights for decision-making.</div>
+      <div class="proj-tools">
+        <span class="tool-tag">Excel</span><span class="tool-tag">Pivot Tables</span><span class="tool-tag">Dashboard</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-num">03 ——</div>
+      <div class="proj-type">Customer Analytics</div>
+      <div class="proj-title">Customer Feedback Data Analysis</div>
+      <div class="proj-desc">Compiled customer feedback data, categorised responses by theme, and analysed satisfaction trends to generate a structured performance report with actionable findings.</div>
+      <div class="proj-tools">
+        <span class="tool-tag">Excel</span><span class="tool-tag">Reporting</span><span class="tool-tag">Trend Analysis</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-num">04 ——</div>
+      <div class="proj-type">Machine Learning</div>
+      <div class="proj-title">Bike Price Prediction Model</div>
+      <div class="proj-desc">Built a price prediction model using Random Forest and Linear Regression in R. Covered full pipeline: data preprocessing, feature engineering, model training, and evaluation.</div>
+      <div class="proj-tools">
+        <span class="tool-tag">R Language</span><span class="tool-tag">Random Forest</span><span class="tool-tag">Regression</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-num">05 ——</div>
+      <div class="proj-type">Generative AI</div>
+      <div class="proj-title">AI-Powered Applications</div>
+      <div class="proj-desc">Developed AI-based applications using Vertex AI and Gemini models on Google Cloud during NASSCOM internship. Explored prompt engineering, model deployment, and generative AI workflows.</div>
+      <div class="proj-tools">
+        <span class="tool-tag">Vertex AI</span><span class="tool-tag">Gemini</span><span class="tool-tag">GCP</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-num">06 ——</div>
+      <div class="proj-type">Web Development</div>
+      <div class="proj-title">Personal Portfolio Website</div>
+      <div class="proj-desc">Designed and built a complete portfolio website from scratch using HTML, CSS, and JavaScript, hosted live on GitHub Pages with responsive layouts and clean visual hierarchy.</div>
+      <div class="proj-tools">
+        <span class="tool-tag">HTML/CSS</span><span class="tool-tag">JavaScript</span><span class="tool-tag">GitHub Pages</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Professional Journey</div>
+  <h2 class="section-title reveal">Experience</h2>
+  <div class="intern-list">
+
+    <div class="intern-item reveal">
+      <div class="intern-year">2024</div>
+      <div>
+        <div class="intern-company">NASSCOM</div>
+        <div class="intern-role">Generative AI Intern</div>
+        <ul class="intern-points">
+          <li>Worked with Google Cloud Generative AI tools and platforms</li>
+          <li>Built AI-based applications using Vertex AI and Gemini models</li>
+          <li>Gained hands-on experience with prompt engineering and model deployment</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="intern-item reveal">
+      <div class="intern-year">2024</div>
+      <div>
+        <div class="intern-company">PRAG Robotics</div>
+        <div class="intern-role">Data Science Intern</div>
+        <ul class="intern-points">
+          <li>Developed a bike price prediction model using Random Forest and Linear Regression in R</li>
+          <li>Handled data preprocessing, cleaning, and feature selection for model training</li>
+          <li>Performed model evaluation and performance benchmarking</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="intern-item reveal">
+      <div class="intern-year">2024</div>
+      <div>
+        <div class="intern-company">GUVI</div>
+        <div class="intern-role">Full Stack Development Trainee</div>
+        <ul class="intern-points">
+          <li>Completed 1-month intensive training in HTML, CSS, JavaScript, and backend basics</li>
+          <li>Built and deployed simple web applications for practice</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <h2 class="section-title reveal">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-year">2026</div>
+      <div class="edu-level">B.Tech · Current</div>
+      <div class="edu-degree">Artificial Intelligence &amp; Data Science</div>
+      <div class="edu-school">GRT Institute of Engineering and Technology<br>2022 – 2026</div>
+      <div class="edu-grade">CGPA: 7.89</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">2022</div>
+      <div class="edu-level">12th Grade · HSC</div>
+      <div class="edu-degree">Higher Secondary</div>
+      <div class="edu-school">SMS Vimal Matric HR Sec School<br>Arakkonam · 2021 – 2022</div>
+      <div class="edu-grade">77%</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">2020</div>
+      <div class="edu-level">10th Grade · SSLC</div>
+      <div class="edu-degree">Secondary School</div>
+      <div class="edu-school">SMS Vimal Matric HR Sec School<br>Arakkonam · 2019 – 2020</div>
+      <div class="edu-grade">83%</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Let's Connect</div>
+  <div class="contact-inner">
+    <a href="mailto:heamannthr112@gmail.com" class="contact-email reveal">heamannthr112@gmail.com</a>
+    <div class="contact-row reveal">
+      <div class="contact-item">
+        <div class="contact-item-label">Phone</div>
+        <a href="tel:+917010354221" class="contact-item-val">+91 7010354221</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Location</div>
+        <span class="contact-item-val">Tiruttani, Tamil Nadu</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Portfolio</div>
+        <a href="https://heamannth112.github.io/heamannthr112_portfolio/" target="_blank" class="contact-item-val">Live Site →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Heamannth R</span>
+  <span>Data Analytics · AI &amp; Data Science</span>
+  <span>Tiruttani, Tamil Nadu</span>
+</footer>
+
+<script>
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+(function loop(){
+  rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ cur.style.transform='translate(-50%,-50%) scale(2.2)'; ring.style.width='52px'; ring.style.height='52px'; ring.style.opacity='0.2'; });
+  el.addEventListener('mouseleave',()=>{ cur.style.transform='translate(-50%,-50%) scale(1)'; ring.style.width='30px'; ring.style.height='30px'; ring.style.opacity='0.4'; });
+});
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*90); obs.unobserve(e.target); } });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
